@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Étude concurrentielle du magasin E.Leclerc de Narbonne">
+  <title>Étude concurrentielle — E.Leclerc Narbonne</title>
+  <style>
+    :root {
+      --navy: #16263d;
+      --blue: #005baa;
+      --yellow: #ffd400;
+      --cream: #f7f7f2;
+      --paper: #ffffff;
+      --ink: #1f2937;
+      --muted: #667085;
+      --line: #dde3ea;
+      --red: #c94b42;
+      --green: #27856b;
+      --orange: #d97706;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.65;
+    }
+
+    .hero {
+      min-height: 440px;
+      display: grid;
+      align-content: end;
+      position: relative;
+      overflow: hidden;
+      color: white;
+      background:
+        linear-gradient(115deg, rgba(22,38,61,.96) 0%, rgba(22,38,61,.82) 58%, rgba(0,91,170,.55) 100%),
+        radial-gradient(circle at 80% 20%, #ffd400 0 3px, transparent 4px);
+      background-size: cover, 22px 22px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      right: -130px;
+      top: -210px;
+      border: 70px solid rgba(255,212,0,.12);
+      border-radius: 50%;
+    }
+
+    .hero-inner,
+    main,
+    .footer-inner {
+      width: min(1120px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .hero-inner { position: relative; z-index: 1; padding: 95px 0 78px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--yellow);
+    }
+    .eyebrow::before { content: ""; width: 34px; height: 3px; background: var(--yellow); }
+    h1 {
+      max-width: 850px;
+      margin: 0;
+      font-size: clamp(2.5rem, 7vw, 5.4rem);
+      line-height: .98;
+      letter-spacing: -.05em;
+    }
+    .hero p { max-width: 700px; margin: 24px 0 0; color: #e6edf5; font-size: 1.08rem; }
+
+    .topbar {
+      position: absolute;
+      z-index: 2;
+      top: 0;
+      left: 0;
+      width: 100%;
+      border-bottom: 1px solid rgba(255,255,255,.14);
+    }
+    .topbar-inner {
+      width: min(1120px, calc(100% - 40px));
+      height: 70px;
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { color: white; text-decoration: none; font-weight: 900; letter-spacing: -.02em; }
+    .brand span { color: var(--yellow); }
+    nav { display: flex; gap: 24px; }
+    nav a { color: white; text-decoration: none; font-size: .86rem; font-weight: 700; }
+    nav a:hover { color: var(--yellow); }
+
+    main { padding: 72px 0 90px; }
+    section { scroll-margin-top: 24px; }
+    .section-head {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 28px;
+      align-items: start;
+      margin: 0 0 32px;
+    }
+    .section-number {
+      font-size: .82rem;
+      font-weight: 900;
+      color: var(--blue);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      border-top: 3px solid var(--yellow);
+      padding-top: 12px;
+    }
+    h2 {
+      margin: 0;
+      color: var(--navy);
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      line-height: 1.08;
+      letter-spacing: -.035em;
+    }
+
+    .intro {
+      max-width: 920px;
+      margin: 0 auto 74px;
+      font-size: 1.12rem;
+      color: #465466;
+    }
+    .intro strong { color: var(--navy); }
+
+    .competitor-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 74px;
+    }
+    .competitor-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 26px;
+      min-height: 250px;
+    }
+    .competitor-card.featured { background: var(--navy); color: white; border-color: var(--navy); }
+    .tag {
+      display: inline-block;
+      border-radius: 100px;
+      padding: 5px 10px;
+      margin-bottom: 20px;
+      background: #edf3f9;
+      color: var(--blue);
+      font-size: .72rem;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .featured .tag { background: rgba(255,212,0,.14); color: var(--yellow); }
+    .competitor-card h3 { margin: 0 0 10px; font-size: 1.34rem; }
+    .competitor-card p { margin: 0; color: var(--muted); font-size: .95rem; }
+    .featured p { color: #dfe6ef; }
+
+    .swot {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 74px;
+    }
+    .swot-card {
+      min-height: 280px;
+      border-radius: 18px;
+      padding: 30px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+    }
+    .swot-card h3 { display: flex; align-items: center; gap: 12px; margin: 0 0 20px; }
+    .letter {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: 12px;
+      color: white;
+      font-size: 1.15rem;
+    }
+    .strength .letter { background: var(--green); }
+    .weakness .letter { background: var(--red); }
+    .opportunity .letter { background: var(--blue); }
+    .threat .letter { background: var(--orange); }
+    .swot-card ul { margin: 0; padding-left: 20px; color: #4e5a69; }
+    .swot-card li + li { margin-top: 10px; }
+
+    .strategy {
+      background: var(--navy);
+      color: white;
+      margin-inline: calc((100vw - min(1120px, calc(100vw - 40px))) / -2);
+      padding: 74px max(20px, calc((100vw - 1120px) / 2));
+      margin-top: 10px;
+    }
+    .strategy .section-number { color: var(--yellow); }
+    .strategy h2 { color: white; }
+    .strategy-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 34px;
+      counter-reset: strategy;
+    }
+    .strategy-item {
+      counter-increment: strategy;
+      position: relative;
+      min-height: 220px;
+      padding: 26px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 18px;
+      background: rgba(255,255,255,.04);
+    }
+    .strategy-item::before {
+      content: "0" counter(strategy);
+      display: block;
+      margin-bottom: 48px;
+      color: var(--yellow);
+      font-weight: 900;
+    }
+    .strategy-item h3 { margin: 0 0 8px; }
+    .strategy-item p { margin: 0; color: #ccd6e3; font-size: .92rem; }
+
+    .conclusion {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 50px;
+      align-items: start;
+      margin-top: 74px;
+    }
+    .conclusion blockquote {
+      margin: 0;
+      padding: 28px;
+      border-left: 5px solid var(--yellow);
+      background: white;
+      color: var(--navy);
+      font-size: 1.28rem;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+    .conclusion p { margin: 0; color: #465466; }
+
+    footer { background: #0d1a2b; color: #b9c4d2; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; min-height: 100px; font-size: .84rem; }
+    .footer-inner strong { color: white; }
+
+    @media (max-width: 800px) {
+      nav { display: none; }
+      .hero { min-height: 390px; }
+      .hero-inner { padding: 84px 0 54px; }
+      .section-head { grid-template-columns: 1fr; gap: 14px; }
+      .section-number { width: 140px; }
+      .competitor-grid,
+      .strategy-list { grid-template-columns: 1fr; }
+      .competitor-card { min-height: 0; }
+      .swot { grid-template-columns: 1fr; }
+      .strategy { width: auto; }
+      .conclusion { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-inner, main, .footer-inner,
+      .topbar-inner { width: min(100% - 28px, 1120px); }
+      main { padding-top: 48px; }
+      .intro { margin-bottom: 54px; }
+      .competitor-grid, .swot { margin-bottom: 54px; }
+      .strategy { padding-inline: 14px; }
+      .footer-inner { padding: 24px 0; flex-direction: column; align-items: flex-start; gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero" id="accueil">
+    <div class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#accueil">E.Leclerc <span>Narbonne</span></a>
+        <nav aria-label="Navigation principale">
+          <a href="#concurrence">Concurrence</a>
+          <a href="#analyse">Analyse</a>
+          <a href="#strategie">Stratégie</a>
+        </nav>
+      </div>
+    </div>
+    <div class="hero-inner">
+      <div class="eyebrow">Étude de marché locale</div>
+      <h1>Concurrence & positionnement</h1>
+      <p>Une analyse du marché de la grande distribution à Narbonne : enjeux, forces concurrentielles et leviers de différenciation.</p>
+    </div>
+  </header>
+
+  <main>
+    <p class="intro"><strong>Le magasin E.Leclerc de Narbonne</strong> évolue dans un environnement commercial particulièrement concurrentiel. Pour conserver sa clientèle, il doit conjuguer prix attractifs, diversité de l'assortiment, qualité des produits et qualité de service.</p>
+
+    <section id="concurrence">
+      <div class="section-head">
+        <div class="section-number">01 — Paysage</div>
+        <h2>Un marché diversifié et fortement disputé</h2>
+      </div>
+
+      <div class="competitor-grid">
+        <article class="competitor-card featured">
+          <span class="tag">Référence locale</span>
+          <h3>E.Leclerc Narbonne</h3>
+          <p>Notoriété, défense du pouvoir d'achat, assortiment étendu, services Drive et fidélité.</p>
+        </article>
+        <article class="competitor-card">
+          <span class="tag">Concurrents directs</span>
+          <h3>Carrefour · Auchan · Intermarché</h3>
+          <p>Offres alimentaires et non alimentaires variées, promotions régulières et services comme le Drive.</p>
+        </article>
+        <article class="competitor-card">
+          <span class="tag">Discontes</span>
+          <h3>Lidl · Aldi · Netto</h3>
+          <p>Prix attractifs et promotions fréquentes, avec une forte pression sur les produits du quotidien.</p>
+        </article>
+        <article class="competitor-card">
+          <span class="tag">Spécialistes frais</span>
+          <h3>Grand Frais</h3>
+          <p>Forte différenciation sur la qualité, la diversité des fruits, légumes, viandes et fromages.</p>
+        </article>
+        <article class="competitor-card">
+          <span class="tag">Biologique & responsable</span>
+          <h3>Biocoop</h3>
+          <p>Cible les consommateurs sensibles aux produits biologiques, locaux et à impact environnemental réduit.</p>
+        </article>
+        <article class="competitor-card">
+          <span class="tag">Enjeu commun</span>
+          <h3>Le rapport qualité-prix</h3>
+          <p>Les clients comparent rapidement les prix et attendent une offre lisible, disponible et cohérente.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="analyse">
+      <div class="section-head">
+        <div class="section-number">02 — Diagnostic</div>
+        <h2>Évaluer les forces et les vulnérabilités</h2>
+      </div>
+
+      <div class="swot">
+        <article class="swot-card strength">
+          <h3><span class="letter">S</span> Forces</h3>
+          <ul>
+            <li>Grande notoriété et image favorable sur les prix.</li>
+            <li>Large assortiment de marques nationales et de marques distributeur.</li>
+            <li>Offre unique pour les achats alimentaires et non alimentaires.</li>
+            <li>Services numériques : Drive et outils de fidélité.</li>
+          </ul>
+        </article>
+        <article class="swot-card weakness">
+          <h3><span class="letter">W</span> Faiblesses</h3>
+          <ul>
+            <li>Forte pression concurrentielle sur les tarifs.</li>
+            <li>Attentes élevées concernant le service et les délais d'attente.</li>
+            <li>Disponibilité des produits à améliorer en permanence.</li>
+            <li>Risques liés aux comparaisons de prix instantanées.</li>
+          </ul>
+        </article>
+        <article class="swot-card opportunity">
+          <h3><span class="letter">O</span> Opportunités</h3>
+          <ul>
+            <li>Développer les produits locaux et régionaux.</li>
+            <li>Renforcer la gamme biologique et responsable.</li>
+            <li>Personnaliser les promotions grâce à la carte fidélité.</li>
+            <li>Fluidifier l'accueil, les caisses et le parcours client.</li>
+          </ul>
+        </article>
+        <article class="swot-card threat">
+          <h3><span class="letter">T</span> Menaces</h3>
+          <ul>
+            <li>Perte de trafic au profit des enseignes discount.</li>
+            <li>Attraction de niches spécialisées telles que le frais ou le bio.</li>
+            <li>Commoditisation croissante des produits du quotidien.</li>
+            <li>Exigence accrue des consommateurs sur la qualité et le conseil.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="strategy" id="strategie">
+      <div class="section-head">
+        <div class="section-number">03 — Actions</div>
+        <h2>Trois leviers pour renforcer la compétitivité</h2>
+      </div>
+      <div class="strategy-list">
+        <article class="strategy-item">
+          <h3>Protéger les prix</h3>
+          <p>Maintenir une politique tarifaire lisible et compétitive sur les produits du quotidien afin de limiter la fuite vers les discounters.</p>
+        </article>
+        <article class="strategy-item">
+          <h3>Accroître la différenciation</h3>
+          <p>Valoriser les producteurs locaux, les produits régionaux, le bio et une offre responsable visible dans le magasin.</p>
+        </article>
+        <article class="strategy-item">
+          <h3>Améliorer l'expérience client</h3>
+          <p>Garantir un accueil chaleureux, des caisses rapides, la propreté, la disponibilité des produits et des promotions personnalisées.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="conclusion">
+      <blockquote>E.Leclerc Narbonne doit défendre son avantage global tout en devenant plus local, plus responsable et plus personnalisé.</blockquote>
+      <p>Le magasin occupe une position intéressante sur le marché de la grande distribution locale, mais la concurrence demeure importante et diversifiée. Carrefour, Auchan et Intermarché constituent des concurrents directs ; Lidl, Aldi et Netto exercent une pression durable sur les prix ; Grand Frais et Biocoop se distinguent sur des catégories précises. Pour préserver sa place, E.Leclerc doit continuer à valoriser ses prix attractifs, son assortiment, ses produits et ses services. La satisfaction et la fidélisation des clients restent au cœur de sa stratégie.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <strong>Étude concurrentielle — Narbonne</strong>
+      <span>Grande distribution locale · 2026</span>
+    </div>
+  </footer>
+</body>
+</html>
